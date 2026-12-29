@@ -8,7 +8,11 @@
 .lk-preview-header {
   padding-block: max(var(--lk-space-3), env(safe-area-inset-top)) var(--lk-space-3);
   border-bottom: 1px solid var(--lk-color-line);
-  background: linear-gradient(120deg, var(--lk-color-surface), color-mix(in srgb, var(--lk-color-dashboard-glass-violet) 20%, var(--lk-color-surface)));
+  background: linear-gradient(120deg, var(--lk-color-surface), color-mix(in srgb, var(--lk-color-dashboard-glass-mint) 20%, var(--lk-color-surface)));
+}
+
+.lk-preview-bar {
+  padding-inline: max(var(--lk-space-4), env(safe-area-inset-left)) max(var(--lk-space-4), env(safe-area-inset-right));
 }
 
 .lk-preview-header h1 {

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>LifeKeel direction A: Press (mockup)</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Space+Mono:wght@400;700&display=swap" />
+  </head>
+  <body>
+
+<div data-screen="site" class="site">
+  <header class="mast"><strong>LifeKeel</strong><span>The neighbourhood buying paper · No. 14</span><nav><a href="#">How it works</a><a href="#">This week</a><a href="#">Sign in</a></nav></header>
+  <main class="hero">
+    <h1><span>Buy the</span> <span class="red">whole case.</span> <span>Split it</span> <span class="red">on your street.</span></h1>
+    <div class="sun" aria-hidden="true"></div>
+    <p class="lede">Households pledge what they need. When the count is full, one delivery comes to one hall at the wholesale price.</p>
+    <article class="slip">
+      <p class="kicker">Order slip · Elm Road Hall · closes Friday</p>
+      <h2>Basmati rice, 10 kg</h2>
+      <p class="price"><b>£14.20</b> <s>£19.80 in shops</s></p>
+      <div class="tally" data-count="34" data-of="50" aria-hidden="true"></div>
+      <p><b data-have>34</b> of 50 bags pledged · <b data-need>16</b> still needed</p>
+      <button type="button" class="stampbtn">Count me in</button>
+      <span class="stamp" role="status" hidden>You're in</span>
+    </article>
+  </main>
+  <div class="ticker" aria-label="Open orders"><p><span>Olive oil 5 L — full ✶</span><span>Oat milk, 12 — 2 over ✶</span><span>Nappies size 4 — 22 to go ✶</span><span>Washing powder — 5 to go ✶</span><span>Toilet rolls — 8 to go ✶</span></p></div>
+</div>
+
+<div data-screen="dash" class="dash">
+  <header class="mast"><strong>LifeKeel</strong><span>Operations run sheet · Tuesday 29 December</span><nav><a href="#" aria-current="page">Run sheet</a><a href="#">Suppliers</a><a href="#">Halls</a><a href="#">Money</a></nav></header>
+  <main class="sheet">
+    <section class="figures" aria-label="Today">
+      <p><b>7</b>orders open</p><p><b class="red">1</b>needs a decision</p><p><b>£4,218</b>pledged this week</p><p><b>183</b>households in</p>
+    </section>
+    <section class="ledger">
+      <div class="head"><h1>The order book</h1><div class="filters" role="group" aria-label="Order status"><button value="all" aria-pressed="true">All</button><button value="forming" aria-pressed="false">Forming</button><button value="full" aria-pressed="false">Full</button><button value="trouble" aria-pressed="false">Trouble</button></div></div>
+      <ul class="orders">
+        <li data-s="forming"><div><h3>Basmati rice, 10 kg</h3><small>Elm Road Hall · Fri</small></div><div class="tally" data-count="34" data-of="50" role="img" aria-label="34 of 50"></div><b>34/50</b><em>Forming</em></li>
+        <li data-s="full"><div><h3>Olive oil, 5 L</h3><small>Station Library · Mon</small></div><div class="tally" data-count="40" data-of="40" role="img" aria-label="40 of 40"></div><b>40/40</b><em>Full</em></li>
+        <li data-s="forming"><div><h3>Washing powder, 6 kg</h3><small>Park Centre · Thu</small></div><div class="tally" data-count="25" data-of="30" role="img" aria-label="25 of 30"></div><b>25/30</b><em>Forming</em></li>
+        <li data-s="trouble"><div><h3>Oat milk, case of 12</h3><small>Elm Road Hall · supplier short 4</small></div><div class="tally" data-count="22" data-of="22" role="img" aria-label="22 pledged, 18 available"></div><b>22/18</b><em>Trouble</em></li>
+        <li data-s="forming"><div><h3>Nappies, size 4</h3><small>Mill Lane School · Wed</small></div><div class="tally" data-count="18" data-of="40" role="img" aria-label="18 of 40"></div><b>18/40</b><em>Forming</em></li>
+      </ul>
+      <div class="charts">
+        <figure><figcaption>Units pledged, by week</figcaption><ol class="cols"><li style="--v:38"><b>38</b><span>w46</span></li><li style="--v:52"><b>52</b><span>w47</span></li><li style="--v:47"><b>47</b><span>w48</span></li><li style="--v:71"><b>71</b><span>w49</span></li><li style="--v:88"><b>88</b><span>w50</span></li><li style="--v:96"><b>96</b><span>w51</span></li><li style="--v:64"><b>64</b><span>w52</span></li></ol></figure>
+        <figure><figcaption>Payments on open orders</figcaption><div class="split" role="img" aria-label="68% paid, 22% pending, 10% refunded"><i style="flex:68"></i><i style="flex:22"></i><i style="flex:10"></i></div><ul class="key"><li>Paid 68%</li><li>Pending 22%</li><li>Refunded 10%</li></ul></figure>
+      </div>
+    </section>
+    <aside class="wire" aria-label="Assistant"><h2>Wire desk</h2><p class="kicker">Ask the run sheet</p><div data-log aria-live="polite"><p class="bot">Morning. One order needs a decision today.</p></div><div class="chips"><button type="button" data-ask="What needs me today?">What needs me today?</button><button type="button" data-ask="Who closes first?">Who closes first?</button><button type="button" data-ask="How much is unpaid?">How much is unpaid?</button></div><form><input aria-label="Ask the assistant" placeholder="Type a question" /><button>Ask</button></form></aside>
+  </main>
+</div>
+    <script>
+      // Modules do not load from a file URL, so open the page from the catalogue server instead.
+      if (location.protocol === 'file:') location.replace('http://localhost:6106/press.html' + location.search)
+    </script>
+    <script type="module" src="./press.js"></script>
+  </body>
+</html>

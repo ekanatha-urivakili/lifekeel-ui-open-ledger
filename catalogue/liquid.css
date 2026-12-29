@@ -1,0 +1,76 @@
+/* "Liquid": slow aurora light, glass surfaces and glossy controls. Light colours only.
+   The look follows mc2ui.dev; the code is written here, so no packages are needed. */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:root {
+  --ink: #0c1020; --muted: #525a70; --line: rgb(20 30 70 / 0.1);
+  --sky: #0a6cff; --aqua: #00b3c4; --lilac: #8b6cf6; --coral: #f4617f; --amber: #d98a00;
+  --gloss: linear-gradient(115deg, #0a6cff, #5a6bff 45%, #00a7c9);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1); --spring: cubic-bezier(0.34, 1.45, 0.5, 1);
+}
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body { margin: 0; min-height: 100dvh; background: #fbfcff; color: var(--ink); font: 400 16px/1.55 Geist, -apple-system, 'Segoe UI', sans-serif; overflow-x: clip; }
+h1, h2, h3, h4, p, ul, ol, figure, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { letter-spacing: -0.035em; line-height: 1.08; font-weight: 650; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+small { display: block; color: var(--muted); font-size: 0.84rem; }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.aurora i { position: absolute; width: 58vmax; height: 46vmax; border-radius: 50%; filter: blur(70px); opacity: 0.5; animation: drift 22s ease-in-out infinite alternate; }
+.aurora i:nth-child(1) { left: -18vmax; top: -20vmax; background: #b9b6ff; }
+.aurora i:nth-child(2) { right: -16vmax; top: -18vmax; background: #9ceaf7; animation-duration: 27s; animation-delay: -8s; }
+.aurora i:nth-child(3) { left: 14vw; bottom: -30vmax; background: #e4b6ff; animation-duration: 31s; animation-delay: -4s; }
+.aurora i:nth-child(4) { right: -20vmax; bottom: -22vmax; background: #ffc3cf; animation-duration: 25s; animation-delay: -15s; }
+.app .aurora i { opacity: 0.34; }
+@keyframes drift { to { translate: 12vmax 9vmax; scale: 1.25; rotate: 30deg; } }
+
+/* Glass: blur, a bright rim, and a highlight that follows the pointer. */
+.glass { position: relative; isolation: isolate; background: linear-gradient(150deg, rgb(255 255 255 / 0.82), rgb(255 255 255 / 0.5)); border: 1px solid rgb(255 255 255 / 0.95); border-radius: 28px; box-shadow: inset 0 1px 0 #fff, 0 0 0 1px var(--line), 0 24px 48px -32px rgb(36 48 120 / 0.38); -webkit-backdrop-filter: blur(26px) saturate(1.8); backdrop-filter: blur(26px) saturate(1.8); }
+.glass::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(260px circle at var(--x, 50%) var(--y, -40%), rgb(130 160 255 / 0.17), transparent 70%); opacity: 0; transition: opacity 0.4s; pointer-events: none; }
+.glass:hover::after { opacity: 1; }
+
+.btn { --x: 50%; --y: 50%; position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 22px; border: 0; border-radius: 99px; background: var(--gloss); background-size: 160% 100%; color: #fff; font-weight: 600; text-decoration: none; box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.65), inset 0 -8px 16px rgb(255 255 255 / 0.12), 0 14px 26px -14px rgb(30 80 230 / 0.75); transition: translate 0.35s var(--spring), background-position 0.6s var(--ease); }
+.btn::before { content: ''; position: absolute; left: 10%; right: 10%; top: 2px; height: 42%; border-radius: 99px; background: linear-gradient(rgb(255 255 255 / 0.38), transparent); pointer-events: none; }
+.btn::after { content: ''; position: absolute; z-index: -1; left: var(--x); top: var(--y); width: 280%; aspect-ratio: 1; border-radius: 45%; background: rgb(255 255 255 / 0.16); translate: -50% -50%; scale: 0; transition: scale 0.6s var(--ease), rotate 1.2s var(--ease); }
+.btn:hover { translate: 0 -2px; background-position: 100% 0; }
+.btn:hover::after { scale: 1; rotate: 90deg; }
+.btn:active { translate: 0 1px; }
+.btn.soft { background: rgb(255 255 255 / 0.75); color: var(--ink); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px var(--line), 0 12px 24px -18px rgb(30 50 140 / 0.5); }
+.btn.soft::after { background: rgb(110 140 255 / 0.12); }
+.btn.small { min-height: 36px; padding: 5px 14px; font-size: 0.88rem; }
+.btn:disabled { opacity: 0.6; cursor: default; translate: 0; }
+
+.logo { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 1.12rem; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; }
+.logo i { width: 28px; height: 28px; background: radial-gradient(circle at 32% 26%, #fff 0 7%, transparent 30%), var(--gloss); border-radius: 46% 54% 52% 48% / 55% 48% 52% 45%; box-shadow: inset 0 -4px 8px rgb(255 255 255 / 0.3), 0 8px 14px -8px var(--sky); animation: morph 9s ease-in-out infinite; }
+@keyframes morph { 33% { border-radius: 58% 42% 40% 60% / 45% 60% 40% 55%; } 66% { border-radius: 40% 60% 62% 38% / 60% 40% 60% 40%; } }
+
+.seg { position: relative; display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4px; border-radius: 99px; background: rgb(255 255 255 / 0.6); box-shadow: inset 0 1px 4px rgb(30 45 110 / 0.09), 0 0 0 1px var(--line); max-width: 100%; }
+.seg button, .seg a { position: relative; z-index: 1; min-height: 36px; padding: 6px 14px; border: 0; border-radius: 99px; background: none; color: var(--muted); font-weight: 550; font-size: 0.9rem; text-decoration: none; white-space: nowrap; transition: color 0.3s; }
+.seg [aria-pressed='true'], .seg [aria-current] { color: var(--ink); }
+.seg .pill { position: absolute; left: 0; top: 0; border-radius: 99px; background: linear-gradient(#fff, rgb(255 255 255 / 0.85)); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(110 130 255 / 0.22), 0 8px 16px -8px rgb(40 60 160 / 0.45); transition: transform 0.55s var(--spring), width 0.55s var(--spring), height 0.3s; }
+
+.field { display: grid; gap: 6px; font-weight: 550; font-size: 0.92rem; }
+.field input, .field select, .input { width: 100%; min-height: 48px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 16px; background: rgb(255 255 255 / 0.8); box-shadow: inset 0 2px 5px rgb(30 45 110 / 0.06); transition: box-shadow 0.3s, border-color 0.3s; }
+.field input:focus, .input:focus { outline: none; border-color: rgb(10 108 255 / 0.6); box-shadow: 0 0 0 4px rgb(10 108 255 / 0.16); }
+
+.tube { display: block; position: relative; height: 16px; border-radius: 99px; overflow: hidden; background: rgb(20 35 90 / 0.07); box-shadow: inset 0 2px 4px rgb(20 35 90 / 0.14); }
+.tube i { position: absolute; inset: 0 auto 0 0; width: calc(var(--f) * 100%); border-radius: inherit; background: linear-gradient(rgb(255 255 255 / 0.55), transparent 48%), repeating-linear-gradient(100deg, transparent 0 14px, rgb(255 255 255 / 0.26) 22px, transparent 30px 44px), var(--c, var(--sky)); background-size: auto, 88px 100%, auto; animation: pour 1.3s var(--ease) both, flow 2.6s linear infinite; transition: width 0.8s var(--spring); }
+.tube.sky { --c: linear-gradient(90deg, #3a8bff, #0a6cff); } .tube.aqua { --c: linear-gradient(90deg, #18c5d4, #00929f); } .tube.lilac { --c: linear-gradient(90deg, #ab8dff, #7a58ee); } .tube.coral { --c: linear-gradient(90deg, #ff8fa6, #e8486a); }
+@keyframes pour { from { width: 0; } }
+@keyframes flow { to { background-position: 0 0, 88px 0, 0 0; } }
+
+.tag { display: inline-flex; align-items: center; gap: 7px; padding: 3px 11px; border-radius: 99px; background: #fff; box-shadow: 0 0 0 1px var(--line); font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+.tag::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--sky)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot, var(--sky)) 20%, transparent); }
+.tag.good { --dot: #00997a; } .tag.warn { --dot: var(--amber); } .tag.bad { --dot: var(--coral); }
+
+.wait { opacity: 0; translate: 0 24px; filter: blur(3px); }
+[data-reveal] { transition: opacity 0.45s var(--ease), translate 0.6s var(--ease), filter 0.45s; }
+.wait.in { opacity: 1; translate: none; filter: none; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-transparency: reduce) { .glass { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }

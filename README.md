@@ -79,7 +79,8 @@ The entrance, shine, and floating animations run once and respect reduced motion
 1. One amber (`primary`) button per screen, for the thing you most want people to do. Repeated order cards are the exception.
 2. Show the price, the condition and what is still needed before the button.
 3. Never use colour alone. Every status has words.
-4. If a page needs something the library lacks, add it here with a catalogue example, not in the page.
+4. Light colours only: no dark backgrounds, footers or dark theme on any page, including new ones. The current design direction is the "liquid" mockups (`catalogue/liquid-*`): slow aurora light, glass surfaces, glossy blue controls and fluid motion that stops for reduced motion, following the look of [MC2 UI](https://mc2ui.dev/). Other mockup pages are earlier explorations. The React library still has its older styles until these move into it.
+5. If a page needs something the library lacks, add it here with a catalogue example, not in the page.
 
 ## Change a design value
 

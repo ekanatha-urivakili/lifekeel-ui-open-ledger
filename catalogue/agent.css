@@ -1,0 +1,22 @@
+/* Assistant */
+.ai { display: none; position: sticky; top: 12px; flex: none; width: 330px; height: calc(100dvh - 24px); flex-direction: column; background: #fff; border-inline-start: 1px solid var(--lk-color-line); }
+.has-ai .ai { display: flex; }
+.shell .ai-open { position: fixed; right: 26px; bottom: max(26px, env(safe-area-inset-bottom)); z-index: 30; border: 0; background: var(--brand); color: #fff; box-shadow: 0 14px 30px -12px var(--brand); }
+.has-ai .ai-open { display: none; }
+.ai header { display: flex; align-items: center; gap: 10px; padding: 16px 14px; border-bottom: 1px solid var(--lk-color-line); }
+.ai header div { flex: 1; min-width: 0; }
+.ai header p { font-size: var(--lk-text-xs); color: var(--lk-color-ink-muted); }
+.ai-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 13px; background: var(--brand-tint); color: var(--brand-deep); }
+.ai-log { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 14px; background: #fafbf9; }
+.ai-msg { max-width: 90%; padding: 9px 13px; border-radius: 14px; font-size: var(--lk-text-sm); overflow-wrap: anywhere; }
+.ai-bot { align-self: flex-start; background: #fff; border: 1px solid var(--lk-color-line); }
+.ai-you { align-self: flex-end; background: var(--brand-tint); }
+.ai-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; }
+.shell .ai-chips button { min-height: 34px; padding: 4px 12px; font-size: var(--lk-text-sm); text-align: left; color: inherit; background: var(--wash); border: 0; border-radius: 99px; }
+.shell .ai-chips button:hover { background: var(--brand-tint); }
+.ai form { display: flex; gap: 8px; padding: 12px 14px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--lk-color-line); }
+.ai form input { flex: 1; min-width: 0; border-radius: 99px; background: var(--wash); border-color: transparent; }
+
+@media (max-width: 1099px) {
+  .ai { position: fixed; inset: 0 0 0 auto; top: 0; height: 100dvh; z-index: 40; width: min(380px, 100vw); box-shadow: -18px 0 40px rgb(20 30 60 / 0.2); }
+}

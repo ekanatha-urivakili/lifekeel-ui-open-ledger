@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>LifeKeel direction B: Line (mockup)</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&family=Overpass+Mono:wght@500;700&display=swap" />
+  </head>
+  <body>
+
+<div data-screen="site" class="site">
+  <header class="signs"><strong><i></i>LifeKeel</strong><nav><a href="#">Lines &amp; halls →</a><a href="#">How it runs →</a><a href="#" class="exit">Sign in ↗</a></nav></header>
+  <main class="hero">
+    <h1>Every household is a stop. <mark>When the line is full, it leaves.</mark></h1>
+    <div class="intro"><p>Join a bulk order near you. Watch it travel stop by stop to its minimum, then collect at your hall.</p><button type="button" class="board">Board the rice line</button><p class="said" role="status"></p></div>
+    <figure class="map"><figcaption>Three orders running near you</figcaption><div class="lines"></div></figure>
+  </main>
+</div>
+
+<div data-screen="dash" class="dash">
+  <header class="signs"><strong><i></i>LifeKeel</strong><nav><a href="#" aria-current="page">Departures</a><a href="#">Members</a><a href="#">Collection</a><a href="#">Money</a></nav></header>
+  <main class="concourse">
+    <div class="stage">
+      <div class="head"><h1>Departures <small>Elm Road community</small></h1><div class="filters" role="group" aria-label="Hall"><button value="all" aria-pressed="true">All halls</button><button value="Elm Road Hall" aria-pressed="false">Elm Road</button><button value="Station Library" aria-pressed="false">Station</button><button value="Park Centre" aria-pressed="false">Park</button></div></div>
+      <table class="deps"><thead><tr><th>Line</th><th>Order</th><th>Stops filled</th><th>Closes</th><th>Status</th></tr></thead><tbody></tbody></table>
+      <div class="charts">
+        <figure><figcaption>Households boarding, last 14 days</figcaption><svg class="step" viewBox="0 0 700 200" role="img" aria-label="Rises from 6 to 58 households over 14 days"></svg></figure>
+        <figure><figcaption>Price per unit: shop vs. together</figcaption><ul class="dumb"><li><span>Rice</span><i style="--a:36;--b:80"></i><b>−£5.60</b></li><li><span>Olive oil</span><i style="--a:56;--b:92"></i><b>−£9.00</b></li><li><span>Powder</span><i style="--a:23;--b:48"></i><b>−£4.10</b></li><li><span>Oat milk</span><i style="--a:30;--b:46"></i><b>−£3.20</b></li></ul></figure>
+      </div>
+    </div>
+    <aside class="help" aria-label="Assistant"><h2><i>i</i> Help point</h2><div data-log aria-live="polite"><p class="bot">Washing powder is on its last call. Ask me who is missing.</p></div><div class="chips"><button type="button" data-ask="What leaves next?">What leaves next?</button><button type="button" data-ask="Who should I nudge?">Who should I nudge?</button><button type="button" data-ask="What have we saved?">What have we saved?</button></div><form><input aria-label="Ask the assistant" placeholder="Ask about your lines" /><button>Ask</button></form></aside>
+  </main>
+</div>
+    <script>
+      // Modules do not load from a file URL, so open the page from the catalogue server instead.
+      if (location.protocol === 'file:') location.replace('http://localhost:6106/line.html' + location.search)
+    </script>
+    <script type="module" src="./line.js"></script>
+  </body>
+</html>

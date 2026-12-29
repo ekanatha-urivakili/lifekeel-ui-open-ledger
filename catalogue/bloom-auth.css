@@ -1,0 +1,5 @@
+/* The sign-in screens in the second concept's colours. */
+:root[data-look='bloom'] .auth { --green: #5b52d9; --green-deep: #453cc4; --tint: #eeecfd; --lime: #ffd1e1; --wash: #f4f3fb; --lk-color-accent: #5b52d9; --lk-color-accent-soft: #eeecfd; --lk-color-focus: #453cc4; --lk-color-line: #e8e6f4; }
+:root[data-look='bloom'] .auth::before { background: radial-gradient(ellipse 55% 50% at 100% 0, rgb(224 86 138 / 0.14), transparent 70%), radial-gradient(ellipse 55% 50% at 0 100%, rgb(91 82 217 / 0.14), transparent 70%); }
+:root[data-look='bloom'] .feature { background: linear-gradient(145deg, #5b52d9, #8a5fd6 60%, #e0568a); }
+:root[data-look='bloom'] .kicker { color: #fff; }
