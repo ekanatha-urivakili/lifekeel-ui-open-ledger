@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Icon } from '../components/icon.js'
 import { Container } from './basics.js'
+import type { GlossyAccent } from './glossy.js'
 import { NavAnchor, SkipLink, type LinkAs, type NavLink } from './nav.js'
 
 export interface SiteHeaderProps {
@@ -55,8 +56,8 @@ export function SiteFooter({ brand, note, groups, legal, linkAs }: { brand: Reac
 export function Hero({ title, children, actions, aside }: { title: string; children?: ReactNode; actions?: ReactNode; aside?: ReactNode }) {
   return (
     <div className="lk-hero-wrap">
-      <div className={`lk-hero lk-on-brand${aside ? ' lk-hero-split' : ''}`}>
-        <div>
+      <div className={`lk-hero lk-glass-feature lk-on-brand${aside ? ' lk-hero-split' : ''}`}>
+        <div className="lk-hero-copy">
           <h1>{title}</h1>
           {children && <div className="lk-hero-text">{children}</div>}
           {actions && <div className="lk-row lk-gap-small">{actions}</div>}
@@ -68,9 +69,9 @@ export function Hero({ title, children, actions, aside }: { title: string; child
 }
 
 /** Header, body and footer for every public page. */
-export function SiteLayout({ header, footer, children }: { header: ReactNode; footer: ReactNode; children: ReactNode }) {
+export function SiteLayout({ header, footer, children, accent = 'mint' }: { header: ReactNode; footer: ReactNode; children: ReactNode; accent?: GlossyAccent }) {
   return (
-    <div className="lk-page lk-site">
+    <div className="lk-page lk-site lk-glossy" data-accent={accent}>
       <SkipLink />
       {header}
       <main id="main">{children}</main>

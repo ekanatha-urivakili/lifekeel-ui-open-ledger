@@ -1,8 +1,8 @@
 // Whole pages, opened on their own at ?screen=name. All content is made up.
 import type { ReactNode } from 'react'
 import {
-  Accordion, AppLayout, AuthLayout, Badge, Button, buttonClass, Card, ChipNav, CodeForm, Container, DataTable, Details, Grid, Hero, Icon, IconButton, Notice,
-  OrderCard, PageHeader, Section, SignInForm, SignUpForm, SiteFooter, SiteHeader, SiteLayout, Stack, Stat, Steps, WorkspaceLayout, type NavLink,
+  Accordion, AppLayout, AuthLayout, Badge, Button, buttonClass, Card, ChipNav, CodeForm, Container, Dashboard, DashboardColumns, DashboardHero, DashboardMetrics, DashboardPanel, DataTable, Details, Grid, Hero, Icon, IconButton, Notice,
+  OrderCard, Section, SignInForm, SignUpForm, SiteFooter, SiteHeader, SiteLayout, Stack, Steps, WorkspaceLayout, type NavLink,
 } from '../src/index.js'
 
 const brand = <a href="?screen=home">LifeKeel</a>
@@ -102,33 +102,103 @@ const Workspace = () => (
   <WorkspaceLayout
     brand={brand}
     name="Operations"
+    accent="sky"
     groups={[
       { links: [{ ...link('Overview'), icon: <Icon name="home" />, current: true }, { ...link('Orders'), icon: <Icon name="orders" /> }, { ...link('Deliveries'), icon: <Icon name="truck" /> }, { ...link('Exceptions'), icon: <Icon name="alert" /> }] },
       { title: 'Manage', links: [{ ...link('Accounts'), icon: <Icon name="people" /> }, { ...link('Reports'), icon: <Icon name="chart" /> }, { ...link('Settings'), icon: <Icon name="settings" /> }] },
     ]}
     account={<Stack gap="small"><span>Sam Example</span><Button variant="secondary" size="small">Sign out</Button></Stack>}
   >
-    <PageHeader title="Overview" description="Four open orders. One needs a decision today." actions={<Button>New order</Button>} />
-    <Stack>
-      <Notice tone="danger" title="Oat milk is over its supplier limit">22 joined, but the supplier agreed to 20.</Notice>
-      <Grid min={240}>
-        <Card><Stat value="£2,220.30" label="Open order value" /></Card>
-        <Card><Stat value="121" label="Units committed" /></Card>
-        <Card><Stat value="1" label="Exception" hint="Oldest: 3 hours" /></Card>
-      </Grid>
-      <DataTable
-        caption="Open orders"
-        rows={ROWS}
-        rowKey={(r) => r.name}
-        columns={[
-          { key: 'n', header: 'Order', cell: (r) => <a href="#order">{r.name}</a> },
-          { key: 'p', header: 'Collection point', cell: (r) => r.place },
-          { key: 'j', header: 'Joined', cell: (r) => r.joined, numeric: true },
-          { key: 'v', header: 'Value', cell: (r) => r.value, numeric: true },
-          { key: 's', header: 'Status', cell: (r) => r.status },
-        ]}
+    <Dashboard>
+      <DashboardHero
+        title="Operations overview"
+        artworkStyle="bars"
+        status="Sample data"
+        description="Four open orders. One needs a decision today."
+        actions={<a className={buttonClass()} href="#open-orders">Review orders <Icon name="arrowRight" size={18} /></a>}
       />
-    </Stack>
+      <Notice tone="danger" title="Oat milk is over its supplier limit">22 joined, but the supplier agreed to 20.</Notice>
+      <DashboardMetrics title="Order snapshot" metrics={[
+        { value: '£2,220.30', label: 'Open order value', icon: 'chart', tone: 'sky' },
+        { value: '121', label: 'Units committed', icon: 'orders', tone: 'mint' },
+        { value: '1', label: 'Exception', hint: 'Oldest: 3 hours', icon: 'alert', tone: 'peach' },
+      ]} />
+      <DashboardPanel id="open-orders" title="Open orders">
+        <DataTable
+          caption="Open orders"
+          rows={ROWS}
+          rowKey={(r) => r.name}
+          columns={[
+            { key: 'n', header: 'Order', cell: (r) => r.name },
+            { key: 'p', header: 'Collection point', cell: (r) => r.place },
+            { key: 'j', header: 'Joined', cell: (r) => r.joined, numeric: true },
+            { key: 'v', header: 'Value', cell: (r) => r.value, numeric: true },
+            { key: 's', header: 'Status', cell: (r) => r.status },
+          ]}
+        />
+      </DashboardPanel>
+    </Dashboard>
+  </WorkspaceLayout>
+)
+
+const Community = () => (
+  <WorkspaceLayout
+    appearance="glossy"
+    brand={brand}
+    name="Community workspace"
+    groups={[
+      { links: [
+        { ...link('Overview', '?screen=community'), icon: <Icon name="home" />, current: true },
+        { ...link('Demand', '#demand'), icon: <Icon name="search" /> },
+        { ...link('Group needs', '#group-needs'), icon: <Icon name="people" /> },
+        { ...link('Orders', '#demand'), icon: <Icon name="orders" /> },
+      ] },
+    ]}
+    account={<Stack gap="small"><strong>Rosa Delgado</strong><span>Eastside Neighbours Network</span></Stack>}
+  >
+    <Dashboard>
+      <DashboardHero
+        title="Eastside Neighbours Network"
+        greeting="Welcome back, Rosa"
+        status="Sample data"
+        description="Track shared demand and see what needs your attention."
+        actions={<>
+          <a className={buttonClass()} href="#demand">View demand <Icon name="arrowRight" size={18} /></a>
+          <a className={buttonClass({ variant: 'secondary' })} href="#group-needs">Group needs</a>
+        </>}
+      />
+      <DashboardMetrics title="Community snapshot" metrics={[
+        { label: 'Groups convened', value: '6', hint: 'Opportunities your community leads', icon: 'people', tone: 'violet' },
+        { label: 'Households taking part', value: '8', hint: 'Counted, never named', icon: 'home', tone: 'sky' },
+        { label: 'Units gathered', value: '118', hint: 'Across all your groups', icon: 'orders', tone: 'mint' },
+        { label: 'Needs your attention', value: '1', hint: 'Steps waiting on you', icon: 'alert', tone: 'peach' },
+      ]} />
+      <DashboardColumns>
+        <DashboardPanel title="Needs your attention">
+          <Accordion items={[{
+            title: 'Confirm delivery received',
+            body: 'The olive oil delivery is due at Station Library. Check the number of packs when it arrives.',
+          }]} />
+        </DashboardPanel>
+        <DashboardPanel id="group-needs" title="This week in plain language" tinted>
+          <p>Six shared orders are in progress. Three are gathering demand or waiting on terms.</p>
+          <Accordion items={[{ title: 'What this is based on', body: 'Sample totals from the community workspace.' }]} />
+        </DashboardPanel>
+      </DashboardColumns>
+      <DashboardPanel id="demand" title="Recent activity">
+        <DataTable
+          caption="Recent community orders"
+          rows={ROWS}
+          rowKey={(row) => row.name}
+          columns={[
+            { key: 'order', header: 'Order', cell: (row) => row.name },
+            { key: 'place', header: 'Collection point', cell: (row) => row.place },
+            { key: 'joined', header: 'Demand', cell: (row) => row.joined },
+            { key: 'status', header: 'Stage', cell: (row) => row.status },
+          ]}
+        />
+      </DashboardPanel>
+    </Dashboard>
   </WorkspaceLayout>
 )
 
@@ -163,6 +233,7 @@ export const SCREENS: Record<string, { title: string; phone?: boolean; render: (
   signin: { title: 'Sign in', render: SignIn },
   signup: { title: 'Sign up', render: SignUp },
   workspace: { title: 'Admin and business workspace', render: Workspace },
+  community: { title: 'Glossy community workspace', render: Community },
   app: { title: 'Phone app, tab screen', phone: true, render: PhoneApp },
   'app-order': { title: 'Phone app, step in a flow', phone: true, render: PhoneOrder },
   code: { title: 'Sign-in code', phone: true, render: Code },

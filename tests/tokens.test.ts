@@ -26,7 +26,7 @@ function contrast(a: Name, b: Name, mode: Mode) {
 const TEXT: [Name, Name][] = [
   ['ink', 'bg'], ['ink', 'surface'], ['ink', 'sunken'], ['ink', 'accent-soft'],
   ['ink-muted', 'bg'], ['ink-muted', 'surface'], ['ink-muted', 'sunken'], ['ink-muted', 'accent-soft'],
-  ['on-brand', 'brand'], ['on-brand-muted', 'brand'], ['on-action', 'action'], ['on-action', 'action-hover'],
+  ['on-brand', 'dashboard-shell'], ['on-brand', 'brand'], ['on-brand-muted', 'brand'], ['on-action', 'action'], ['on-action', 'action-hover'],
   ['accent', 'bg'], ['accent', 'surface'], ['accent', 'sunken'], ['on-accent', 'accent'], ['on-danger', 'danger'],
   ['success', 'success-soft'], ['success', 'surface'], ['warning', 'warning-soft'], ['danger', 'danger-soft'], ['danger', 'surface'], ['danger', 'bg'],
 ]
@@ -46,7 +46,7 @@ describe('tokens', () => {
   })
 
   it('styles use only tokens that exist, and no raw hex colours', () => {
-    const css = ['base', 'components', 'layouts'].map((f) => read(`src/styles/${f}.css`)).join('\n')
+    const css = ['base', 'components', 'layouts', 'glossy', 'dashboard'].map((f) => read(`src/styles/${f}.css`)).join('\n')
     const defined = new Set([...read('src/styles/tokens.css').matchAll(/(--lk-[\w-]+):/g)].map((m) => m[1]))
     const missing = [...css.matchAll(/var\((--lk-[\w-]+)/g)].map((m) => m[1]).filter((n) => !defined.has(n))
     expect(missing).toEqual([])

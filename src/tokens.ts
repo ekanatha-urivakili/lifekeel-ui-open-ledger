@@ -2,6 +2,16 @@
 // Plain values for code that cannot read CSS variables, such as React Native or a chart.
 export const colors = {
   light: {
+    dashboardShell: '#211a36',
+    dashboardViolet: '#58378a',
+    dashboardSky: '#215685',
+    dashboardMint: '#176449',
+    dashboardPeach: '#884027',
+    dashboardGlassViolet: '#a974f4',
+    dashboardGlassSky: '#79bdff',
+    dashboardGlassSun: '#ffdb82',
+    dashboardGlassMint: '#55daba',
+    dashboardGlassCoral: '#f691a7',
     bg: '#ffffff',
     surface: '#ffffff',
     sunken: '#f1f6f5',
@@ -28,6 +38,16 @@ export const colors = {
     focus: '#14777a',
   },
   dark: {
+    dashboardShell: '#19142a',
+    dashboardViolet: '#d4b8ff',
+    dashboardSky: '#90cbff',
+    dashboardMint: '#87e7c4',
+    dashboardPeach: '#ffc0a4',
+    dashboardGlassViolet: '#a974f4',
+    dashboardGlassSky: '#90cbff',
+    dashboardGlassSun: '#ffc470',
+    dashboardGlassMint: '#55daba',
+    dashboardGlassCoral: '#f691a7',
     bg: '#071a1c',
     surface: '#0e282b',
     sunken: '#0a2124',
@@ -106,6 +126,9 @@ export const weight = {
 } as const
 
 export const duration = {
+  dashboardEnter: 480,
+  dashboardShine: 1450,
+  dashboardFloat: 4600,
   quick: 120,
   calm: 220,
 } as const

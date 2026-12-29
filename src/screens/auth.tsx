@@ -4,6 +4,7 @@ import { Checkbox, RadioGroup } from '../components/choice.js'
 import { Notice } from '../components/feedback.js'
 import { CodeField, TextField, type Option } from '../components/field.js'
 import { PasswordField } from '../components/password-field.js'
+import type { GlossyAccent } from '../layouts/glossy.js'
 import { SkipLink } from '../layouts/nav.js'
 
 export interface AuthLayoutProps {
@@ -14,14 +15,20 @@ export interface AuthLayoutProps {
   aside?: ReactNode
   /** The way across to the other screen, such as "New here? Create an account". */
   switcher?: ReactNode
+  accent?: GlossyAccent
   children: ReactNode
 }
 
-export function AuthLayout({ brand, title, intro, aside, switcher, children }: AuthLayoutProps) {
+export function AuthLayout({ brand, title, intro, aside, switcher, accent = 'peach', children }: AuthLayoutProps) {
   return (
-    <div className={`lk-page lk-auth${aside ? ' lk-auth-split' : ''}`}>
+    <div className={`lk-page lk-auth lk-glossy${aside ? ' lk-auth-split' : ''}`} data-accent={accent}>
       <SkipLink />
-      {aside && <aside className="lk-auth-aside lk-on-brand">{aside}</aside>}
+      {aside && (
+        <aside className="lk-auth-aside lk-glass-feature lk-on-brand">
+          <div className="lk-auth-halo" aria-hidden="true" />
+          <div className="lk-auth-aside-content">{aside}</div>
+        </aside>
+      )}
       <main id="main">
         <div className="lk-auth-box">
           <div className="lk-brand">{brand}</div>

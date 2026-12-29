@@ -2,6 +2,16 @@
 :root,
 [data-theme='light'] {
   color-scheme: light;
+  --lk-color-dashboard-shell: #211a36;
+  --lk-color-dashboard-violet: #58378a;
+  --lk-color-dashboard-sky: #215685;
+  --lk-color-dashboard-mint: #176449;
+  --lk-color-dashboard-peach: #884027;
+  --lk-color-dashboard-glass-violet: #a974f4;
+  --lk-color-dashboard-glass-sky: #79bdff;
+  --lk-color-dashboard-glass-sun: #ffdb82;
+  --lk-color-dashboard-glass-mint: #55daba;
+  --lk-color-dashboard-glass-coral: #f691a7;
   --lk-color-bg: #ffffff;
   --lk-color-surface: #ffffff;
   --lk-color-sunken: #f1f6f5;
@@ -61,6 +71,9 @@
   --lk-weight-strong: 600;
   --lk-weight-heading: 800;
   --lk-weight-figure: 900;
+  --lk-duration-dashboard-enter: 480ms;
+  --lk-duration-dashboard-shine: 1450ms;
+  --lk-duration-dashboard-float: 4600ms;
   --lk-duration-quick: 120ms;
   --lk-duration-calm: 220ms;
   --lk-font: "Hanken Grotesk", "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -68,6 +81,16 @@
 
 [data-theme='dark'] {
   color-scheme: dark;
+  --lk-color-dashboard-shell: #19142a;
+  --lk-color-dashboard-violet: #d4b8ff;
+  --lk-color-dashboard-sky: #90cbff;
+  --lk-color-dashboard-mint: #87e7c4;
+  --lk-color-dashboard-peach: #ffc0a4;
+  --lk-color-dashboard-glass-violet: #a974f4;
+  --lk-color-dashboard-glass-sky: #90cbff;
+  --lk-color-dashboard-glass-sun: #ffc470;
+  --lk-color-dashboard-glass-mint: #55daba;
+  --lk-color-dashboard-glass-coral: #f691a7;
   --lk-color-bg: #071a1c;
   --lk-color-surface: #0e282b;
   --lk-color-sunken: #0a2124;
@@ -97,6 +120,16 @@
 @media (prefers-color-scheme: dark) {
   [data-theme='system'] {
     color-scheme: dark;
+    --lk-color-dashboard-shell: #19142a;
+    --lk-color-dashboard-violet: #d4b8ff;
+    --lk-color-dashboard-sky: #90cbff;
+    --lk-color-dashboard-mint: #87e7c4;
+    --lk-color-dashboard-peach: #ffc0a4;
+    --lk-color-dashboard-glass-violet: #a974f4;
+    --lk-color-dashboard-glass-sky: #90cbff;
+    --lk-color-dashboard-glass-sun: #ffc470;
+    --lk-color-dashboard-glass-mint: #55daba;
+    --lk-color-dashboard-glass-coral: #f691a7;
     --lk-color-bg: #071a1c;
     --lk-color-surface: #0e282b;
     --lk-color-sunken: #0a2124;

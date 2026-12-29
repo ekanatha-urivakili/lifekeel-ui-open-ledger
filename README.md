@@ -50,6 +50,30 @@ import { Button, buttonClass, OrderCard, SiteHeader, SiteLayout } from '@lifekee
 - For a PWA, add `viewport-fit=cover` to the viewport so `AppLayout` can clear the notch. The app still needs its own manifest and service worker.
 - Class names start with `lk-`, so the library can sit beside the older `product.css` while pages move across.
 
+## Use the glossy layouts
+
+Light is the catalogue default. The public site uses mint and sunlight bands, Community uses lavender glass discs, Operations uses sky-blue panels and rising columns, the phone app uses a clear sky-blue header, and sign-in uses peach and a single warm halo. Dark mode has its own surface and text colours.
+
+Pass `accent="mint"`, `accent="violet"`, `accent="sky"`, or `accent="peach"` to any of the four layouts to change its palette. A dashboard can use the default orbit artwork, `artworkStyle="bars"`, or `artwork={false}`.
+
+Compose a dashboard with `Dashboard`, `DashboardHero`, `DashboardMetrics`, `DashboardColumns`, and `DashboardPanel`. The existing `Button`, `DataTable`, and `Accordion` work inside the dashboard.
+
+```tsx
+<Dashboard>
+  <DashboardHero
+    title="Community workspace"
+    description="Track demand and shared orders."
+    actions={<a className={buttonClass()} href="/demand">View demand</a>}
+  />
+  <DashboardMetrics title="Community snapshot" metrics={[
+    { label: 'Households taking part', value: '8', icon: 'home', tone: 'sky' },
+  ]} />
+  <DashboardPanel title="Needs your attention">Confirm the next delivery.</DashboardPanel>
+</Dashboard>
+```
+
+The entrance, shine, and floating animations run once and respect reduced motion. The [catalogue](http://localhost:6106/#screens) previews the public site, community and operations workspaces, phone app, and sign-in flows in light and dark.
+
 ## House rules
 
 1. One amber (`primary`) button per screen, for the thing you most want people to do. Repeated order cards are the exception.

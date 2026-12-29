@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { GlossyAccent } from './glossy.js'
 import { NavAnchor, SkipLink, type LinkAs, type NavLink } from './nav.js'
 
 export interface AppLayoutProps {
@@ -12,13 +13,14 @@ export interface AppLayoutProps {
   /** A main action held above the tabs, within thumb reach. */
   dock?: ReactNode
   linkAs?: LinkAs
+  accent?: GlossyAccent
   children: ReactNode
 }
 
 /** The installed web app (PWA) and phone layout. Keeps clear of notches and the home bar. */
-export function AppLayout({ title, leading, trailing, tabs, dock, linkAs, children }: AppLayoutProps) {
+export function AppLayout({ title, leading, trailing, tabs, dock, linkAs, accent = 'sky', children }: AppLayoutProps) {
   return (
-    <div className="lk-page lk-app">
+    <div className="lk-page lk-app lk-glossy" data-accent={accent}>
       <SkipLink />
       <header className="lk-app-bar">
         {leading}

@@ -63,7 +63,7 @@ function Catalogue() {
     setTheme(next)
   }
   return (
-    <div className="lk-page cat">
+    <div className="lk-page lk-glossy cat" data-accent="violet">
       <aside className="cat-nav">
         <strong className="lk-brand">LifeKeel UI</strong>
         <Button variant="secondary" size="small" onClick={toggle}>{theme === 'dark' ? 'Light colours' : 'Dark colours'}</Button>
