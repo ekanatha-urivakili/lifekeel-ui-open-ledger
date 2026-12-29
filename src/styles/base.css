@@ -1,0 +1,35 @@
+/* Everything is prefixed lk- and scoped to library classes, so the library can sit beside older styles. */
+.lk-page, .lk-page *, .lk-page *::before, .lk-page *::after { box-sizing: border-box; }
+.lk-page {
+  margin: 0; min-height: 100dvh; background: var(--lk-color-bg); color: var(--lk-color-ink);
+  font-family: var(--lk-font); font-size: var(--lk-text-base); line-height: 1.55; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
+}
+.lk-page :where(h1, h2, h3, h4) { margin: 0; font-family: inherit; font-weight: var(--lk-weight-heading); line-height: 1.12; letter-spacing: -0.022em; text-wrap: balance; }
+.lk-page :where(h1) { font-size: clamp(var(--lk-text-2xl), 3.4vw, var(--lk-text-3xl)); }
+.lk-page :where(h2) { font-size: var(--lk-text-xl); }
+.lk-page :where(h3, h4) { font-size: var(--lk-text-lg); letter-spacing: -0.01em; }
+.lk-page :where(p, ul, ol, dl, dd, figure) { margin: 0; }
+.lk-page :where(ul, ol) { padding: 0; }
+.lk-page :where(a) { color: var(--lk-color-accent); text-underline-offset: 3px; }
+.lk-page :where(button, input, select, textarea) { font: inherit; }
+.lk-page :where(svg) { flex: none; display: block; }
+.lk-page :focus-visible { outline: 3px solid var(--lk-color-focus); outline-offset: 2px; }
+.lk-page main:focus { outline: none; }
+
+/* Inside a brand block, colours that would disappear are swapped here once, not in each component. */
+.lk-on-brand { --lk-color-focus: var(--lk-color-action); color: var(--lk-color-on-brand); }
+.lk-on-brand :where(a) { color: inherit; }
+.lk-on-brand .lk-muted, .lk-on-brand .lk-hint { color: var(--lk-color-on-brand-muted); }
+.lk-on-brand .lk-card { --lk-color-focus: var(--lk-color-accent); color: var(--lk-color-ink); }
+.lk-on-brand .lk-card .lk-muted, .lk-on-brand .lk-card .lk-hint { color: var(--lk-color-ink-muted); }
+
+.lk-muted { color: var(--lk-color-ink-muted); }
+.lk-small { font-size: var(--lk-text-sm); }
+.lk-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lk-skip { position: absolute; left: var(--lk-space-2); top: -100px; z-index: 100; padding: var(--lk-space-3) var(--lk-space-4); border-radius: var(--lk-radius-sm); background: var(--lk-color-action); color: var(--lk-color-on-action) !important; }
+.lk-skip:focus { top: var(--lk-space-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lk-page *, .lk-page *::before, .lk-page *::after { transition: none !important; animation-duration: 1.5s !important; scroll-behavior: auto !important; }
+  .lk-dialog { animation: none !important; }
+}
