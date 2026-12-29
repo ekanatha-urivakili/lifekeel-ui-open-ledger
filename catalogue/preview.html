@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>LifeKeel screen preview</title>
+    <link rel="stylesheet" href="../src/styles/index.css" />
+    <link rel="stylesheet" href="./preview.css" />
+  </head>
+  <body class="lk-page lk-preview">
+    <header class="lk-preview-header">
+      <div class="lk-container">
+        <div class="lk-row lk-between">
+          <h1>LifeKeel screens</h1>
+          <a id="catalogue-link" href="./index.html#screens">Component catalogue</a>
+        </div>
+        <nav id="screen-tabs" class="lk-preview-tabs" aria-label="Screen previews">
+          <a id="tab-home" href="./index.html?screen=home" target="screen-preview" aria-current="page">Public site</a>
+          <a id="tab-community" href="./index.html?screen=community" target="screen-preview">Community</a>
+          <a id="tab-workspace" href="./index.html?screen=workspace" target="screen-preview">Operations</a>
+          <a id="tab-app" href="./index.html?screen=app" target="screen-preview">Phone app</a>
+          <a id="tab-app-order" href="./index.html?screen=app-order" target="screen-preview">Phone order</a>
+          <a id="tab-signin" href="./index.html?screen=signin" target="screen-preview">Sign in</a>
+          <a id="tab-signup" href="./index.html?screen=signup" target="screen-preview">Sign up</a>
+          <a id="tab-code" href="./index.html?screen=code" target="screen-preview">Sign-in code</a>
+          <a id="tab-signin-error" href="./index.html?screen=signin-error" target="screen-preview">Sign-in error</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div id="screen-panel" class="lk-preview-panel">
+        <iframe name="screen-preview" id="screen-preview" src="./index.html?screen=home" title="Public site preview"></iframe>
+      </div>
+    </main>
+    <script type="module" src="./preview.ts"></script>
+  </body>
+</html>

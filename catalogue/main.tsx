@@ -71,6 +71,7 @@ function Catalogue() {
           <a href="#colours">Colours</a><a href="#type-and-space">Type and space</a><a href="#icons">Icons</a>
           {GROUPS.map(([group, items]) => <div key={group}><p className="lk-muted">{group}</p>{items.map(([, t]) => <a key={t} href={`#${slug(t)}`}>{t}</a>)}</div>)}
           <a href="#screens">Whole screens</a>
+          <a href={`./preview.html?theme=${theme}`}>Tabbed preview</a>
         </nav>
       </aside>
       <main id="main">
@@ -96,6 +97,7 @@ function Catalogue() {
         </section>
         {GROUPS.map(([group, items]) => <div key={group}><h2 className="cat-group">{group}</h2>{items.map(([n, t, note]) => <Example key={n} name={n} title={t} note={note} />)}</div>)}
         <h2 className="cat-group" id="screens">Whole screens</h2>
+        <a href={`./preview.html?theme=${theme}`}>Open the tabbed preview</a>
         <div className="cat-screens">
           {Object.entries(SCREENS).map(([id, s]) => (
             <figure key={id} className={s.phone ? 'cat-phone' : undefined}>

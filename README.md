@@ -11,7 +11,7 @@ npm install
 npm run catalogue
 ```
 
-The catalogue shows every part with its code, plus whole screens in light and dark.
+The catalogue shows every part with its code, plus whole screens in light and dark. Open the [tabbed screen preview](http://localhost:6106/preview.html) to switch between the nine screens in one place. Use the arrow keys, Home, or End to move between tabs. The selected screen is saved in the URL.
 
 ## Use it
 
