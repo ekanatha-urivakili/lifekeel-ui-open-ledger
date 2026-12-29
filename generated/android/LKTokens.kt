@@ -6,6 +6,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 data class LKColors(
+    val dashboardShell: Color,
+    val dashboardViolet: Color,
+    val dashboardSky: Color,
+    val dashboardMint: Color,
+    val dashboardPeach: Color,
+    val dashboardGlassViolet: Color,
+    val dashboardGlassSky: Color,
+    val dashboardGlassSun: Color,
+    val dashboardGlassMint: Color,
+    val dashboardGlassCoral: Color,
     val bg: Color,
     val surface: Color,
     val sunken: Color,
@@ -33,6 +43,16 @@ data class LKColors(
 )
 
 val LKLightColors = LKColors(
+    dashboardShell = Color(0xFF211A36),
+    dashboardViolet = Color(0xFF58378A),
+    dashboardSky = Color(0xFF215685),
+    dashboardMint = Color(0xFF176449),
+    dashboardPeach = Color(0xFF884027),
+    dashboardGlassViolet = Color(0xFFA974F4),
+    dashboardGlassSky = Color(0xFF79BDFF),
+    dashboardGlassSun = Color(0xFFFFDB82),
+    dashboardGlassMint = Color(0xFF55DABA),
+    dashboardGlassCoral = Color(0xFFF691A7),
     bg = Color(0xFFFFFFFF),
     surface = Color(0xFFFFFFFF),
     sunken = Color(0xFFF1F6F5),
@@ -60,6 +80,16 @@ val LKLightColors = LKColors(
 )
 
 val LKDarkColors = LKColors(
+    dashboardShell = Color(0xFF19142A),
+    dashboardViolet = Color(0xFFD4B8FF),
+    dashboardSky = Color(0xFF90CBFF),
+    dashboardMint = Color(0xFF87E7C4),
+    dashboardPeach = Color(0xFFFFC0A4),
+    dashboardGlassViolet = Color(0xFFA974F4),
+    dashboardGlassSky = Color(0xFF90CBFF),
+    dashboardGlassSun = Color(0xFFFFC470),
+    dashboardGlassMint = Color(0xFF55DABA),
+    dashboardGlassCoral = Color(0xFFF691A7),
     bg = Color(0xFF071A1C),
     surface = Color(0xFF0E282B),
     sunken = Color(0xFF0A2124),

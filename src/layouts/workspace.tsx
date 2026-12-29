@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { cx } from '../cx.js'
+import type { GlossyAccent } from './glossy.js'
 import { Icon } from '../components/icon.js'
 import { NavAnchor, SkipLink, type LinkAs, type NavLink } from './nav.js'
 
@@ -10,11 +12,13 @@ export interface WorkspaceLayoutProps {
   /** Who is signed in, and signing out. */
   account?: ReactNode
   linkAs?: LinkAs
+  appearance?: 'default' | 'glossy'
+  accent?: GlossyAccent
   children: ReactNode
 }
 
 /** Signed-in pages for businesses, suppliers and admin. The side menu folds into a Menu button on small screens. */
-export function WorkspaceLayout({ brand, name, groups, account, linkAs, children }: WorkspaceLayoutProps) {
+export function WorkspaceLayout({ brand, name, groups, account, linkAs, appearance = 'glossy', accent = 'violet', children }: WorkspaceLayoutProps) {
   const menu = (label: string) => (
     <>
       <nav aria-label={label}>
@@ -29,7 +33,7 @@ export function WorkspaceLayout({ brand, name, groups, account, linkAs, children
     </>
   )
   return (
-    <div className="lk-page lk-workspace">
+    <div className={cx('lk-page lk-workspace', appearance === 'glossy' && 'lk-workspace-glossy lk-glossy')} data-accent={accent}>
       <SkipLink />
       <aside className="lk-side lk-on-brand">
         <div className="lk-side-head"><div className="lk-brand">{brand}</div><span>{name}</span></div>

@@ -4,6 +4,26 @@ import UIKit
 
 public enum LKTokens {
     public enum Colors {
+        /// Plum ground for glossy workspace chrome and hero
+        public static let dashboardShell = dynamic(0x211a36, 0x19142a)
+        /// Violet dashboard metric accent
+        public static let dashboardViolet = dynamic(0x58378a, 0xd4b8ff)
+        /// Sky dashboard metric accent
+        public static let dashboardSky = dynamic(0x215685, 0x90cbff)
+        /// Mint dashboard metric accent
+        public static let dashboardMint = dynamic(0x176449, 0x87e7c4)
+        /// Peach dashboard metric accent
+        public static let dashboardPeach = dynamic(0x884027, 0xffc0a4)
+        /// Violet hero ornament
+        public static let dashboardGlassViolet = dynamic(0xa974f4, 0xa974f4)
+        /// Bright sky tint for workspace and phone surfaces
+        public static let dashboardGlassSky = dynamic(0x79bdff, 0x90cbff)
+        /// Warm sunlight tint for public and account screens
+        public static let dashboardGlassSun = dynamic(0xffdb82, 0xffc470)
+        /// Mint hero ornament
+        public static let dashboardGlassMint = dynamic(0x55daba, 0x55daba)
+        /// Coral hero ornament
+        public static let dashboardGlassCoral = dynamic(0xf691a7, 0xf691a7)
         /// Page ground
         public static let bg = dynamic(0xffffff, 0x071a1c)
         /// Cards, dialogs and form controls
