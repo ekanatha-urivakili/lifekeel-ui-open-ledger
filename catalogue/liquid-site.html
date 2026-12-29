@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>LifeKeel · buy together (mockup)</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" />
+  </head>
+  <body class="site">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div id="root"></div>
+    <script>
+      // Modules do not load from a file URL, so open the page from the catalogue server instead.
+      if (location.protocol === 'file:') location.replace('http://localhost:6106/liquid-site.html' + location.search)
+    </script>
+    <script type="module" src="./liquid-site.js"></script>
+  </body>
+</html>

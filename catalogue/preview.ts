@@ -1,3 +1,7 @@
+// The <link> in preview.html only resolves when the file is opened directly.
+import '../src/styles/index.css'
+import './preview.css'
+
 const tabs = [...document.querySelectorAll<HTMLAnchorElement>('#screen-tabs a')]
 const tabList = document.getElementById('screen-tabs')
 const panel = document.getElementById('screen-panel')
@@ -6,7 +10,7 @@ const catalogue = document.querySelector<HTMLAnchorElement>('#catalogue-link')
 
 if (tabList && panel && frame && catalogue && tabs.length) {
   const url = new URL(location.href)
-  const theme = url.searchParams.get('theme') === 'dark' ? 'dark' : 'light'
+  const theme = 'light'
   document.documentElement.dataset.theme = theme
 
   const catalogueUrl = new URL(catalogue.href)
