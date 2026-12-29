@@ -14,6 +14,10 @@
           <h1>LifeKeel screens</h1>
           <a id="catalogue-link" href="./index.html#screens">Component catalogue</a>
         </div>
+        <p id="file-preview-note" class="lk-small" hidden>
+          This file loads screens from the local catalogue. <a href="http://localhost:6106/preview.html">Open the tabbed preview in your browser</a>.
+          If the catalogue is stopped, start it with <code>npm run catalogue</code>.
+        </p>
         <nav id="screen-tabs" class="lk-preview-tabs" aria-label="Screen previews">
           <a id="tab-home" href="./index.html?screen=home" target="screen-preview" aria-current="page">Public site</a>
           <a id="tab-community" href="./index.html?screen=community" target="screen-preview">Community</a>
@@ -32,6 +36,40 @@
         <iframe name="screen-preview" id="screen-preview" src="./index.html?screen=home" title="Public site preview"></iframe>
       </div>
     </main>
-    <script type="module" src="./preview.ts"></script>
+    <script>
+      // A file URL cannot load the catalogue's TypeScript modules. Open its screens from the dev server instead.
+      if (location.protocol === 'file:') {
+        const preview = new URL('http://localhost:6106/preview.html')
+        preview.search = location.search
+        const note = document.getElementById('file-preview-note')
+        const catalogue = document.getElementById('catalogue-link')
+        const frame = document.getElementById('screen-preview')
+        const theme = preview.searchParams.get('theme') === 'dark' ? 'dark' : 'light'
+        const tabs = [...document.querySelectorAll('#screen-tabs a')]
+
+        document.documentElement.dataset.theme = theme
+        note.hidden = false
+        note.querySelector('a').href = preview.href
+
+        for (const link of [catalogue, ...tabs]) {
+          const target = new URL(link.getAttribute('href'), preview)
+          target.searchParams.set('theme', theme)
+          link.href = target.href
+        }
+
+        const select = (tab) => {
+          for (const item of tabs) item.removeAttribute('aria-current')
+          tab.setAttribute('aria-current', 'page')
+          frame.title = `${tab.textContent.trim()} preview`
+        }
+        const active = tabs.find((tab) => new URL(tab.href).searchParams.get('screen') === preview.searchParams.get('screen')) ?? tabs[0]
+        select(active)
+        frame.src = active.href
+        for (const tab of tabs) tab.addEventListener('click', () => select(tab))
+      }
+    </script>
+    <script type="module">
+      if (location.protocol !== 'file:') import('./preview.ts')
+    </script>
   </body>
 </html>
